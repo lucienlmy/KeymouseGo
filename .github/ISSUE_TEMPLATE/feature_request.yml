@@ -1,24 +1,25 @@
 name: Feature request
-description: Suggest an idea for this project
+description: 提出功能建议 / Suggest an idea for this project
 title: '[feature request]:'
-
 body:
   - type: checkboxes
     id: issue_check
     attributes:
-      label: 我已查看以往的issue并且没有找到类似的问题
+      label: 我已查看以往的 issue 并且没有找到类似的问题
       options:
-        - label: I have checked the previous issues and there is no simular problems.
+        - label: I have checked the previous issues and there is no similar problem.
           required: true
   - type: textarea
     id: describe
     attributes:
-      label: 请描述你的需求
+      label: 需求描述
       description: Describe your request.
     validations:
       required: true
   - type: textarea
-    id: solution
+    id: scenario
     attributes:
-      label: 你想到的解决方案
-      description: the solution you'd like
+      label: 使用场景 / 现有功能为何满足不了
+      description: 说明你要解决的实际问题，以及为什么现有的录制回放无法实现。
+    validations:
+      required: true

@@ -1,0 +1,34 @@
+name: Feedback / Discussion
+description: 反馈、使用求助，或关于软件设计与方向的讨论 / Feedback, questions, or discussion
+title: '[feedback]:'
+body:
+  - type: markdown
+    attributes:
+      value: |
+        这里用于反馈、使用求助，或对软件设计与方向的讨论。
+        若内容更适合开放式讨论，维护者可能会将其转为 Discussion 继续。
+        提交前请先搜索 issue，避免重复。
+  - type: checkboxes
+    id: issue_check
+    attributes:
+      label: 我已查看以往的 issue 并且没有找到类似的内容
+      options:
+        - label: I have checked the previous issues and there is no similar content.
+          required: true
+  - type: textarea
+    id: content
+    attributes:
+      label: 你的反馈 / 问题 / 讨论内容
+      description: Describe your feedback, question, or topic.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: 软件版本（可选）
+      placeholder: e.g. 5.2.1
+  - type: input
+    id: os_detail
+    attributes:
+      label: 操作系统（可选）
+      placeholder: e.g. Windows 11 / Ubuntu 22.04 / macOS 14.5

@@ -1,45 +1,88 @@
 name: Bug report
-description: Create a report to help us improve
+description: 报告你遇到的 bug / Report a bug to help us improve
 title: '[bug report]:'
-
 body:
+  - type: markdown
+    attributes:
+      value: |
+        提交前请先搜索 issue，避免重复。请尽量填全信息，否则很难复现和定位。
   - type: checkboxes
     id: issue_check
     attributes:
-      label: 我已查看以往的issue并且没有找到类似的问题
+      label: 我已查看以往的 issue 并且没有找到类似的问题
       options:
-        - label: I have checked the previous issues and there is no simular problems.
+        - label: I have checked the previous issues and there is no similar problem.
           required: true
-  - type: textarea
-    id: describe
+  - type: dropdown
+    id: run_mode
     attributes:
-      label: 描述你遇到的bug以及如何复现
-      description: Describe the problem you confronted and how to reproduce it.
+      label: 运行方式
+      description: 你用的是哪种版本？
+      options:
+        - Release 发布包
+        - 源码运行（python3 KeymouseGo.py）
+        - 自己打包的版本
     validations:
       required: true
-  - type: textarea
-    id: screenshot
-    attributes:
-      label: 截图
-      description: screenshot
   - type: input
     id: version
     attributes:
-      label: 你使用的软件版本
-      description: The version of program you are using.
-      placeholder: e.g. 5.2
+      label: 软件版本
+      description: The version of the program you are using.
+      placeholder: e.g. 5.2.1
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: 操作系统
+      options:
+        - Windows
+        - Linux
+        - macOS
+        - 其它 / Other
     validations:
       required: true
   - type: input
-    id: environment
+    id: os_detail
     attributes:
-      label: 你使用的操作系统版本
-      description: The os you are using.
-      placeholder: e.g. Windows 11 24h2
+      label: 系统详细信息
+      description: 系统版本、位数、芯片等。
+      placeholder: e.g. Windows 11 24H2 64 位 / Ubuntu 22.04 x86_64 / macOS 14.5 (M2)
+    validations:
+      required: true
+  - type: dropdown
+    id: stage
+    attributes:
+      label: 问题出现在哪个环节
+      options:
+        - 启动
+        - 录制
+        - 回放
+        - 热键
+        - 脚本解析
+        - 其它
     validations:
       required: true
   - type: textarea
-    id: appendix
+    id: describe
     attributes:
-      label: 其它与问题相关的信息
-      description: Add any other context about the problem here.
+      label: 问题描述与复现步骤
+      description: 描述你遇到的问题，以及能稳定复现它的具体步骤。
+    validations:
+      required: true
+  - type: textarea
+    id: expect
+    attributes:
+      label: 期望结果与实际结果
+      description: What you expected vs. what actually happened.
+  - type: textarea
+    id: display
+    attributes:
+      label: 显示环境（涉及坐标 / 多屏问题时填写）
+      description: 显示器数量、分辨率、缩放比例、刷新率。
+  - type: textarea
+    id: logs
+    attributes:
+      label: 日志 / 截图
+      description: 请附上程序目录 logs/ 下的日志，以及报错截图。
